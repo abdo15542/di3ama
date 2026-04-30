@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html dir="rtl">
+<head><title>تقييم - دعامة</title><link rel="stylesheet" href="/style.css"></head>
+<body>
+    <nav><h1>دعامة</h1><a href="/dashboard">رجوع</a></nav>
+    <div class="form-container">
+        <h2>تقييم <%= reviewedUser.name %></h2>
+        <p>للإيجار #<%= rental.id %></p>
+        <form method="POST">
+            <label>التقييم (1-5):
+                <select name="rating">
+                    <option value="5">★★★★★</option>
+                    <option value="4">★★★★</option>
+                    <option value="3">★★★</option>
+                    <option value="2">★★</option>
+                    <option value="1">★</option>
+                </select>
+            </label>
+            <textarea name="comment" placeholder="تعليقك (اختياري)"></textarea>
+            <button>إرسال التقييم</button>
+        </form>
+    </div>
+</body>
+</html>

@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html dir="rtl">
+<head><title><%= item.title %> - دعامة</title><link rel="stylesheet" href="/style.css"></head>
+<body>
+    <nav><h1>دعامة</h1><a href="/">الرئيسية</a></nav>
+    <div class="item-detail">
+        <img src="/uploads/<%= item.image || 'default.jpg' %>" alt="<%= item.title %>">
+        <h2><%= item.title %></h2>
+        <p>👤 المالك: <%= item.owner_name %> ★<%= item.rating %></p>
+        <p>📍 <%= item.city %></p>
+        <p>💰 الإيجار اليومي: <strong><%= item.daily_price %> د.ل</strong></p>
+        <p>🔒 الضمان (يُسترجع عند الإرجاع السليم): <strong><%= item.deposit %> د.ل</strong></p>
+        <p><%= item.description %></p>
+        <% if (user && user.id !== item.owner_id) { %>
+            <form method="POST" action="/rent/<%= item.id %>" oninput="document.getElementById('total').textContent = (days.value * <%= item.daily_price %>)">
+                <label>تاريخ البدء: <input type="date" name="start_date" required></label>
+                <label>عدد الأيام: <input type="number" name="days" id="days" min="1" max="30" required></label>
+                <p>الإجمالي: <span id="total">-</span> د.ل + ضمان <%= item.deposit %> د.ل</p>
+                <button type="submit">احجز الآن</button>
+            </form>
+        <% } else if (!user) { %>
+            <p>يجب <a href="/login">تسجيل الدخول</a> للحجز.</p>
+        <% } else { %>
+            <p>هذه مادتك المعروضة.</p>
+        <% } %>
+    </div>
+</body>
+</html>

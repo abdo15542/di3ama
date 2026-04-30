@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html dir="rtl">
+<head><title>المراسلات - دعامة</title><link rel="stylesheet" href="/style.css"></head>
+<body>
+    <nav><h1>دعامة</h1><a href="/dashboard">رجوع</a></nav>
+    <h2>محادثة الإيجار #<%= rental.id %></h2>
+    <div class="chat-box">
+        <% messages.forEach(msg => { %>
+            <div class="msg <%= msg.sender_id === user.id ? 'sent' : 'received' %>">
+                <strong><%= msg.name %>:</strong> <%= msg.message %>
+                <small><%= msg.created_at %></small>
+            </div>
+        <% }) %>
+    </div>
+    <form method="POST" class="chat-form">
+        <input name="message" placeholder="اكتب رسالتك..." required>
+        <button>إرسال</button>
+    </form>
+</body>
+</html>

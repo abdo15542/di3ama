@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <title>لوحة التحكم - دعامة</title>
+    <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+    <nav>
+        <h1>🏗️ دعامة</h1>
+        <div>
+            <a href="/">الرئيسية</a>
+            <a href="/add-item">➕ أضف مادة</a>
+            <a href="/logout">خروج</a>
+        </div>
+    </nav>
+
+    <h2>أهلاً <%= user.name %> | 📍 <%= user.city %> | 💰 المحفظة: <%= user.wallet_balance.toFixed(2) %> د.ل</h2>
+
+    <section>
+        <h3>📦 موادي المعروضة</h3>
+        <% if (myItems.length === 0) { %><p>لا توجد مواد.</p><% } %>
+        <% myItems.forEach(item => { %>
+            <div class="rental-card">
+                <strong><%= item.title %></strong> - <%= item.daily_price %> د.ل/يوم
+                (<%= item.available ? 'متاح' : 'مؤجر' %>)
+            </div>
+        <% }) %>
+    </section>
+
+    <section>
+        <h3>📥 طلبات الإيجار الواردة (كمالك)</h3>
+        <% if (incomingRentals.length === 0) { %><p>لا طلبات.</p><% } %>
+        <% incomingRentals.forEach(rental => { %>
+            <div class="rental-card">
+                <p><strong><%= rental.item_title %></strong> - مستأجر: <%= rental.renter_name %></p>
+                <p>من <%= rental.start_date %> إلى <%= rental.end_date %> | الحالة: <%= rental.status %></p>
+                <p>أيام التأخير: <%= rental.late_days %> | الغرامة: <%= rental.late_fee.toFixed(2) %> د.ل</p>
+
+                <% if (rental.status === 'confirmed') { %>
+                    <form method="POST" action="/confirm-delivery/<%= rental.id %>" enctype="multipart/form-data" class="inline-form">
+                        <label>صور التسليم: <input type="file" name="photos" multiple required></label>
+                        <button>تأكيد التسليم</button>
+                    </form>
+                <% } else if (rental.status === 'delivered') { %>
+                    <form method="POST" action="/confirm-return/<%= rental.id %>" enctype="multipart/form-data" class="inline-form">
+                        <label>صور الإرجاع: <input type="file" name="photos" multiple required></label>
+                        <button>تأكيد الإرجاع</button>
+                    </form>
+                <% } else if (rental.status === 'completed') { %>
+                    <span>✅ مكتملة</span>
+                    <% if (!reviewsGiven.includes(rental.id)) { %>
+                        <a href="/review/<%= rental.id %>">⭐ تقييم المستأجر</a>
+                    <% } %>
+                <% } else if (rental.status === 'disputed') { %>
+                    <span>🚩 قيد المراجعة</span>
+                <% } else { %>
+                    <span>🔄 معلقة</span>
+                <% } %>
+
+                <a href="/messages/<%= rental.id %>">💬 مراسلة</a>
+                <% if (rental.status !== 'disputed') { %>
+                    <a href="/dispute/<%= rental.id %>">🚩 رفع نزاع</a>
+                <% } %>
+            </div>
+        <% }) %>
+    </section>
+
+    <section>
+        <h3>📤 إيجاراتي (كمستأجر)</h3>
+        <% if (myRentals.length === 0) { %><p>لم تستأجر بعد.</p><% } %>
+        <% myRentals.forEach(rental => { %>
+            <div class="rental-card">
+                <p><strong><%= rental.item_title %></strong></p>
+                <p>من <%= rental.start_date %> إلى <%= rental.end_date %> | الحالة: <%= rental.status %></p>
+                <p>الإجمالي: <%= rental.total_price %> د.ل | الضمان المدفوع: <%= rental.deposit_paid %> د.ل</p>
+                <p>أيام التأخير: <%= rental.late_days %> | الغرامة: <%= rental.late_fee.toFixed(2) %> د.ل</p>
+
+                <% if (rental.status === 'pending_payment') { %>
+                    <a href="/payment/<%= rental.id %>"><button>💳 ادفع الآن</button></a>
+                <% } else if (rental.status === 'completed') { %>
+                    <span>✅ مكتملة</span>
+                    <% if (!reviewsGiven.includes(rental.id)) { %>
+                        <a href="/review/<%= rental.id %>">⭐ تقييم المالك</a>
+                    <% } %>
+                <% } else if (rental.status === 'disputed') { %>
+                    <span>🚩 قيد المراجعة</span>
+                <% } %>
+
+                <a href="/messages/<%= rental.id %>">💬 مراسلة</a>
+                <% if (rental.status !== 'disputed') { %>
+                    <a href="/dispute/<%= rental.id %>">🚩 رفع نزاع</a>
+                <% } %>
+            </div>
+        <% }) %>
+    </section>
+</body>
+</html>

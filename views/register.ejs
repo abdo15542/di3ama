@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html dir="rtl">
+<head><title>تسجيل جديد - دعامة</title><link rel="stylesheet" href="/style.css"></head>
+<body>
+    <div class="form-container">
+        <h2>إنشاء حساب جديد</h2>
+        <% if (error) { %><p class="error"><%= error %></p><% } %>
+        <form method="POST" enctype="multipart/form-data">
+            <input name="name" placeholder="الاسم الكامل" required>
+            <input name="phone" placeholder="رقم الهاتف" required>
+            <input name="city" placeholder="المدينة" required>
+            <label>صورة وثيقة الهوية (اختياري): <input type="file" name="id_doc"></label>
+            <button>تسجيل</button>
+        </form>
+    </div>
+</body>
+</html>

@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html dir="rtl" lang="ar">
+<head>
+    <meta charset="UTF-8">
+    <title>دعامة - سوق تأجير مواد البناء في ليبيا</title>
+    <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+    <nav>
+        <h1>🏗️ دعامة</h1>
+        <div>
+            <% if (user) { %>
+                <a href="/dashboard">لوحة التحكم</a>
+                <a href="/add-item">➕ أضف مادة</a>
+                <span><%= user.name %></span>
+                <a href="/logout">خروج</a>
+            <% } else { %>
+                <a href="/login">دخول</a>
+                <a href="/register">تسجيل</a>
+            <% } %>
+        </div>
+    </nav>
+    <form class="search-bar" method="GET">
+        <select name="city">
+            <option value="">كل المدن</option>
+            <option value="طرابلس">طرابلس</option>
+            <option value="بنغازي">بنغازي</option>
+            <option value="مصراتة">مصراتة</option>
+            <option value="الزاوية">الزاوية</option>
+        </select>
+        <select name="category">
+            <option value="">كل الأصناف</option>
+            <option value="سقالات">سقالات</option>
+            <option value="خلاطات">خلاطات</option>
+            <option value="فرم">فرم</option>
+            <option value="جكات">جكات</option>
+            <option value="هزازات">هزازات</option>
+            <option value="مضخات">مضخات ماء</option>
+            <option value="معدات دهان">معدات دهان</option>
+            <option value="أخرى">أخرى</option>
+        </select>
+        <button>🔍 بحث</button>
+    </form>
+    <div class="items-grid">
+        <% items.forEach(item => { %>
+            <div class="item-card">
+                <img src="/uploads/<%= item.image || 'default.jpg' %>" alt="<%= item.title %>">
+                <h3><%= item.title %></h3>
+                <p>📍 <%= item.city %> | 👤 <%= item.owner_name %> ★<%= item.rating %></p>
+                <p><strong><%= item.daily_price %> د.ل / يوم</strong></p>
+                <p>🔒 ضمان: <%= item.deposit %> د.ل (يُسترجع)</p>
+                <a href="/item/<%= item.id %>">عرض التفاصيل</a>
+            </div>
+        <% }) %>
+    </div>
+</body>
+</html>

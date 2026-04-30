@@ -1,0 +1,15 @@
+<!DOCTYPE html>
+<html dir="rtl">
+<head><title>تسجيل الدخول - دعامة</title><link rel="stylesheet" href="/style.css"></head>
+<body>
+    <div class="form-container">
+        <h2>تسجيل الدخول</h2>
+        <% if (error) { %><p class="error"><%= error %></p><% } %>
+        <form method="POST">
+            <input name="phone" placeholder="رقم الهاتف" required>
+            <button>دخول</button>
+        </form>
+        <p>ليس لديك حساب؟ <a href="/register">سجل الآن</a></p>
+    </div>
+</body>
+</html>

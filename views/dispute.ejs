@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html dir="rtl">
+<head><title>رفع نزاع - دعامة</title><link rel="stylesheet" href="/style.css"></head>
+<body>
+    <nav><h1>دعامة</h1><a href="/dashboard">رجوع</a></nav>
+    <div class="form-container">
+        <h2>رفع نزاع للإيجار #<%= rental.id %></h2>
+        <form method="POST">
+            <label>نوع المشكلة:
+                <select name="type" required>
+                    <option value="تأخير">تأخير</option>
+                    <option value="تلف">تلف في المادة</option>
+                    <option value="عدم مطابقة">مادة غير مطابقة للوصف</option>
+                    <option value="أخرى">أخرى</option>
+                </select>
+            </label>
+            <textarea name="description" placeholder="شرح المشكلة بالتفصيل..." required></textarea>
+            <button>تقديم النزاع</button>
+        </form>
+    </div>
+</body>
+</html>

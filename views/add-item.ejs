@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html dir="rtl">
+<head><title>إضافة مادة - دعامة</title><link rel="stylesheet" href="/style.css"></head>
+<body>
+    <nav><h1>دعامة</h1><a href="/dashboard">رجوع</a></nav>
+    <div class="form-container">
+        <h2>إضافة مادة للإيجار</h2>
+        <form method="POST" enctype="multipart/form-data">
+            <select name="category" required>
+                <option value="">اختر الصنف</option>
+                <option value="سقالات">سقالات</option>
+                <option value="خلاطات">خلاطات</option>
+                <option value="فرم">فرم</option>
+                <option value="جكات">جكات</option>
+                <option value="هزازات">هزازات</option>
+                <option value="مضخات">مضخات ماء</option>
+                <option value="معدات دهان">معدات دهان</option>
+                <option value="أخرى">أخرى</option>
+            </select>
+            <input name="title" placeholder="اسم المادة" required>
+            <textarea name="description" placeholder="وصف وحالة المادة"></textarea>
+            <input name="daily_price" type="number" step="0.01" placeholder="الإيجار اليومي (د.ل)" required>
+            <input name="deposit" type="number" step="0.01" placeholder="مبلغ الضمان (د.ل)" required>
+            <input name="city" placeholder="المدينة" required>
+            <label>صورة المادة: <input type="file" name="image"></label>
+            <button>إضافة</button>
+        </form>
+    </div>
+</body>
+</html>

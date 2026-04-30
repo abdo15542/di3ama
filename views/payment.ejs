@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html dir="rtl">
+<head><title>تأكيد الدفع - دعامة</title><link rel="stylesheet" href="/style.css"></head>
+<body>
+    <div class="form-container">
+        <h2>تأكيد الدفع من المحفظة</h2>
+        <p><strong><%= rental.title %></strong></p>
+        <p>الإيجار: <%= rental.total_price %> د.ل</p>
+        <p>الضمان: <%= rental.deposit_paid %> د.ل</p>
+        <p>الإجمالي: <%= rental.total_price + rental.deposit_paid %> د.ل</p>
+        <p>رصيدك الحالي: <%= user.wallet_balance %> د.ل</p>
+        <form method="POST" action="/pay/<%= rental.id %>">
+            <button>تأكيد الدفع</button>
+        </form>
+    </div>
+</body>
+</html>

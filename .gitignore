@@ -1,0 +1,4 @@
+node_modules/
+di3ama.db
+uploads/*
+!uploads/.gitkeep
