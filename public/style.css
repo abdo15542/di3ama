@@ -1,42 +1,49 @@
+/* ==========================================
+   تأثير مؤقت للتأكيد: خلفية الموقع ستظهر بلون كريمي فاتح جداً
+   عند نجاح التحديث، سنزيل هذا السطر.
+   ========================================== */
+body {
+  background: #fef9e7; /* لون كريمي فاتح، يختلف عن الأبيض */
+}
+
 /* ========== الأساسيات ========== */
 html {
   font-size: 16px;
 }
 body {
   font-family: 'Segoe UI', Tahoma, sans-serif;
-  background: #f0f2f5;
   margin: 0;
   direction: rtl;
-  color: #333;
-  line-height: 1.6;
+  color: #222;
+  line-height: 1.7;
 }
 
 /* ========== شريط التنقل ========== */
 nav {
-  background: #1a2a3a;
-  color: white;
-  padding: 10px 15px;
+  background: #1e2f3f;
+  color: #fff;
+  padding: 12px 16px;
   display: flex;
   flex-wrap: wrap;
-  justify-content: space-between;
   align-items: center;
+  justify-content: space-between;
   gap: 10px;
 }
 nav h1 {
   margin: 0;
-  font-size: 1.4rem;
+  font-size: 1.5rem;
+  white-space: nowrap;
 }
 nav div {
   display: flex;
   flex-wrap: wrap;
-  gap: 8px;
+  gap: 10px;
   align-items: center;
 }
-nav a,
-nav span {
-  color: white;
+nav a, nav span {
+  color: #fff;
   text-decoration: none;
-  font-weight: bold;
+  font-weight: 500;
   font-size: 0.95rem;
   white-space: nowrap;
 }
@@ -44,35 +51,39 @@ nav a:hover {
   text-decoration: underline;
 }
 
-/* ========== مربع البحث ========== */
+/* ========== حاوية البحث ========== */
 .search-bar {
-  text-align: center;
-  margin: 15px 10px;
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
-  gap: 8px;
+  gap: 10px;
+  margin: 20px 10px;
 }
 .search-bar select,
 .search-bar button {
-  padding: 10px 12px;
+  padding: 12px 15px;
   border-radius: 8px;
-  border: 1px solid #ccc;
-  font-size: 0.95rem;
-  min-width: 120px;
+  border: 1px solid #bbb;
+  font-size: 1rem;
+  background: white;
+  min-width: 140px;
 }
 .search-bar button {
-  background: #2c5282;
+  background: #1e3a5f;
   color: white;
   border: none;
+  font-weight: bold;
   cursor: pointer;
 }
+.search-bar button:active {
+  background: #0e2a4f;
+}
 
-/* ========== شبكة المواد ========== */
+/* ========== شبكة البطاقات ========== */
 .items-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
-  gap: 15px;
+  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+  gap: 16px;
   padding: 10px 15px;
   max-width: 1200px;
   margin: 0 auto;
@@ -80,125 +91,127 @@ nav a:hover {
 
 /* ========== بطاقة المادة ========== */
 .item-card {
-  background: white;
-  border-radius: 12px;
-  padding: 15px;
-  box-shadow: 0 3px 10px rgba(0,0,0,0.08);
+  background: #fff;
+  border-radius: 14px;
+  padding: 16px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.07);
   text-align: center;
   transition: transform 0.2s;
 }
 .item-card:hover {
-  transform: translateY(-3px);
+  transform: translateY(-4px);
 }
 .item-card img {
   width: 100%;
-  height: 160px;
+  height: 180px;
   object-fit: cover;
-  border-radius: 8px;
+  border-radius: 10px;
 }
 .item-card h3 {
-  margin: 10px 0 5px;
-  font-size: 1.1rem;
+  margin: 12px 0 6px;
+  font-size: 1.2rem;
 }
 .item-card p {
-  margin: 4px 0;
+  margin: 6px 0;
   font-size: 0.9rem;
 }
 .item-card a {
   display: inline-block;
-  margin-top: 8px;
-  background: #2c5282;
+  margin-top: 10px;
+  padding: 10px 18px;
+  background: #1e3a5f;
   color: white;
-  padding: 8px 15px;
-  border-radius: 6px;
+  border-radius: 8px;
   text-decoration: none;
+  font-weight: bold;
 }
 
 /* ========== تفاصيل المادة ========== */
 .item-detail {
   max-width: 650px;
-  margin: 20px auto;
+  margin: 25px auto;
   background: white;
-  padding: 20px;
-  border-radius: 12px;
-  box-shadow: 0 3px 12px rgba(0,0,0,0.05);
+  padding: 25px;
+  border-radius: 14px;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.05);
 }
 .item-detail img {
   width: 100%;
-  max-height: 300px;
+  max-height: 320px;
   object-fit: cover;
-  border-radius: 8px;
+  border-radius: 10px;
   margin-bottom: 15px;
 }
 .item-detail h2 {
   margin-top: 0;
 }
 .item-detail form {
-  background: #f8fafc;
-  padding: 15px;
-  border-radius: 10px;
+  background: #f4f7fc;
+  padding: 18px;
+  border-radius: 12px;
+  margin-top: 15px;
 }
 .item-detail form label {
   display: block;
-  margin-bottom: 10px;
-  font-weight: bold;
+  margin: 10px 0 4px;
+  font-weight: 600;
 }
 .item-detail form input {
   width: 100%;
   padding: 10px;
-  margin-top: 5px;
-  border: 1px solid #ddd;
+  margin-bottom: 8px;
+  border: 1px solid #ccc;
   border-radius: 6px;
   box-sizing: border-box;
 }
 
-/* ========== النماذج العامة ========== */
+/* ========== حاويات النماذج ========== */
 .form-container {
-  max-width: 450px;
+  max-width: 460px;
   margin: 30px auto;
   background: white;
-  padding: 25px 20px;
-  border-radius: 12px;
-  box-shadow: 0 3px 15px rgba(0,0,0,0.1);
+  padding: 28px 22px;
+  border-radius: 14px;
+  box-shadow: 0 5px 20px rgba(0,0,0,0.08);
 }
 .form-container input,
 .form-container select,
 .form-container textarea {
   width: 100%;
-  padding: 12px;
-  margin: 8px 0;
+  padding: 14px;
+  margin: 10px 0;
   border: 1px solid #ddd;
-  border-radius: 6px;
-  box-sizing: border-box;
+  border-radius: 8px;
   font-size: 1rem;
+  box-sizing: border-box;
 }
 .form-container textarea {
   resize: vertical;
-  min-height: 80px;
+  min-height: 100px;
 }
 button {
-  background: #2c5282;
+  background: #1e3a5f;
   color: white;
-  padding: 12px 20px;
+  padding: 14px 22px;
   border: none;
-  border-radius: 6px;
+  border-radius: 8px;
   font-size: 1rem;
+  font-weight: 600;
   cursor: pointer;
-  margin-top: 10px;
+  margin-top: 8px;
   width: auto;
-  display: inline-block;
 }
 button:active {
-  transform: scale(0.98);
+  transform: scale(0.97);
 }
 
 /* ========== بطاقات لوحة التحكم ========== */
 .rental-card {
   background: white;
-  margin: 12px 0;
-  padding: 15px;
-  border-radius: 10px;
-  box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+  margin: 16px 0;
+  padding: 18px;
+  border-radius: 12px;
+  box-shadow: 0 3px 12px rgba(0,0,0,0.05);
   font-size: 0.95rem;
 }
 .rental-card strong {
@@ -208,31 +221,31 @@ button:active {
   margin-right: 8px;
   white-space: nowrap;
 }
-.rental-card .inline-form {
+.inline-form {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   gap: 10px;
   margin-top: 8px;
 }
-.rental-card .inline-form input[type="file"] {
+.inline-form input[type="file"] {
   font-size: 0.85rem;
 }
 
-/* ========== المحادثة ========== */
+/* ========== صندوق المحادثة ========== */
 .chat-box {
   border: 1px solid #ccc;
   padding: 15px;
-  height: 350px;
+  height: 320px;
   overflow-y: auto;
-  margin: 15px 0;
   background: white;
-  border-radius: 8px;
+  border-radius: 10px;
+  margin: 15px 0;
 }
 .msg {
-  padding: 8px 12px;
-  margin: 5px 0;
-  border-radius: 12px;
+  padding: 10px 14px;
+  margin: 6px 0;
+  border-radius: 16px;
   max-width: 80%;
   word-wrap: break-word;
 }
@@ -242,56 +255,60 @@ button:active {
   margin-left: auto;
 }
 .received {
-  background: #ffffff;
+  background: #f1f1f1;
   border: 1px solid #eee;
 }
 .chat-form {
   display: flex;
   gap: 8px;
+  margin-top: 10px;
 }
 .chat-form input {
   flex: 1;
-  padding: 10px;
-  border: 1px solid #ddd;
-  border-radius: 6px;
+  padding: 12px;
+  border: 1px solid #ccc;
+  border-radius: 8px;
 }
 
-/* ========== الرسائل والأخطاء ========== */
-.error {
-  color: #c0392b;
-  background: #fdecea;
-  padding: 10px;
-  border-radius: 6px;
-  margin: 10px 0;
-}
+/* ========== روابط وأخطاء ========== */
 a {
-  color: #2c5282;
+  color: #1e3a5f;
   text-decoration: none;
 }
 a:hover {
   text-decoration: underline;
 }
+.error {
+  color: #b30000;
+  background: #ffe6e6;
+  padding: 10px;
+  border-radius: 6px;
+  margin: 10px 0;
+}
 
-/* ========== تحسينات الجوال (حتى عرض 768px) ========== */
+/* ==========================================
+   📱 تحسينات الهواتف (حتى عرض 768px)
+   ========================================== */
 @media (max-width: 768px) {
   html {
-    font-size: 14px;
+    font-size: 15px;
   }
 
   nav {
     flex-direction: column;
-    align-items: flex-start;
+    align-items: stretch;
   }
   nav div {
     width: 100%;
     justify-content: flex-start;
-    gap: 5px;
+    flex-wrap: wrap;
+    gap: 6px;
   }
 
   .search-bar {
     flex-direction: column;
     align-items: stretch;
-    margin: 10px;
+    margin: 12px 8px;
   }
   .search-bar select,
   .search-bar button {
@@ -301,8 +318,7 @@ a:hover {
 
   .items-grid {
     grid-template-columns: 1fr;
-    gap: 12px;
-    padding: 10px;
+    padding: 8px;
   }
 
   .item-card img {
@@ -310,13 +326,13 @@ a:hover {
   }
 
   .item-detail {
-    margin: 15px 10px;
+    margin: 15px 8px;
     padding: 15px;
   }
 
   .form-container {
-    margin: 20px 10px;
-    padding: 20px 15px;
+    margin: 20px 8px;
+    padding: 20px 14px;
   }
 
   .rental-card .inline-form {
@@ -326,7 +342,7 @@ a:hover {
 
   .rental-card a {
     display: inline-block;
-    margin-top: 6px;
+    margin: 6px 0;
   }
 
   .chat-box {
@@ -342,16 +358,24 @@ a:hover {
     box-sizing: border-box;
   }
 
-  /* أزرار صغيرة يمكن أن تبقى بعرض محتواها */
+  /* استثناءات لبعض الأزرار */
   .rental-card button,
   .item-detail button {
     width: auto;
   }
 }
 
-/* ========== تحسينات الأجهزة اللوحية الصغيرة ========== */
-@media (min-width: 481px) and (max-width: 768px) {
-  .items-grid {
-    grid-template-columns: repeat(2, 1fr);
+/* ==========================================
+   📱 الهواتف الصغيرة جداً (أقل من 480px)
+   ========================================== */
+@media (max-width: 480px) {
+  nav h1 {
+    font-size: 1.3rem;
+  }
+  .item-card img {
+    height: 160px;
+  }
+  .item-detail img {
+    max-height: 200px;
   }
 }
