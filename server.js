@@ -13,6 +13,13 @@ async function start() {
   await dbModule.initializeDatabase();
 
   app.set('view engine', 'ejs');
+
+  // منع التخزين المؤقت للملفات الثابتة
+  app.use((req, res, next) => {
+    res.set('Cache-Control', 'no-cache, no-store, must-revalidate');
+    next();
+  });
+
   app.use(express.static('public'));
   app.use('/uploads', express.static('uploads'));
   app.use(bodyParser.urlencoded({ extended: true }));

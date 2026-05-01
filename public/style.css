@@ -1,9 +1,6 @@
-/* ==========================================
-   تأثير مؤقت للتأكيد: خلفية الموقع ستظهر بلون كريمي فاتح جداً
-   عند نجاح التحديث، سنزيل هذا السطر.
-   ========================================== */
+/* تأثير مؤقت: خلفية الموقع بلون كريمي فاتح للتأكد من التحديث */
 body {
-  background: #fef9e7; /* لون كريمي فاتح، يختلف عن الأبيض */
+  background: #fef9e7;
 }
 
 /* ========== الأساسيات ========== */
@@ -286,14 +283,11 @@ a:hover {
   margin: 10px 0;
 }
 
-/* ==========================================
-   📱 تحسينات الهواتف (حتى عرض 768px)
-   ========================================== */
+/* ========== تحسينات الهواتف (حتى عرض 768px) ========== */
 @media (max-width: 768px) {
   html {
     font-size: 15px;
   }
-
   nav {
     flex-direction: column;
     align-items: stretch;
@@ -304,7 +298,6 @@ a:hover {
     flex-wrap: wrap;
     gap: 6px;
   }
-
   .search-bar {
     flex-direction: column;
     align-items: stretch;
@@ -315,59 +308,45 @@ a:hover {
     width: 100%;
     min-width: auto;
   }
-
   .items-grid {
     grid-template-columns: 1fr;
     padding: 8px;
   }
-
   .item-card img {
     height: 200px;
   }
-
   .item-detail {
     margin: 15px 8px;
     padding: 15px;
   }
-
   .form-container {
     margin: 20px 8px;
     padding: 20px 14px;
   }
-
   .rental-card .inline-form {
     flex-direction: column;
     align-items: flex-start;
   }
-
   .rental-card a {
     display: inline-block;
     margin: 6px 0;
   }
-
   .chat-box {
     height: 250px;
   }
-
   .msg {
     max-width: 90%;
   }
-
   button {
     width: 100%;
     box-sizing: border-box;
   }
-
-  /* استثناءات لبعض الأزرار */
   .rental-card button,
   .item-detail button {
     width: auto;
   }
 }
 
-/* ==========================================
-   📱 الهواتف الصغيرة جداً (أقل من 480px)
-   ========================================== */
 @media (max-width: 480px) {
   nav h1 {
     font-size: 1.3rem;

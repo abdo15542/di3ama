@@ -121,7 +121,7 @@ function saveDatabase() {
   }
 }
 
-// دوال التوافق مع واجهة better-sqlite3
+// دوال واجهة تشبه better-sqlite3
 function prepare(stmt) {
   return {
     get: (...params) => {
